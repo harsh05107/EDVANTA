@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDVANTA | Exams</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#080d20;color:white}
+header{background:#101832;padding:20px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:bold;color:#a78bfa}
+.logo small{display:block;font-size:9px;letter-spacing:3px;color:#aaa}
+header a{color:white;text-decoration:none}
+.hero{margin:35px 6%;padding:40px 30px;background:linear-gradient(120deg,#4930a5,#1747a5);border-radius:18px}
+.hero h1{font-size:32px;margin-bottom:12px}
+.hero p{color:#e0dcff;line-height:1.6}
+.container{padding:10px 6% 50px}
+.container h2{margin:25px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.exam{background:#131d3b;border:1px solid #29365e;border-radius:15px;padding:25px;transition:.3s}
+.exam:hover{transform:translateY(-5px);border-color:#8b5cf6}
+.icon{font-size:35px;margin-bottom:15px}
+.exam h3{color:#b8a5ff;margin-bottom:12px}
+.exam p{color:#aaa;line-height:1.6;font-size:14px;min-height:65px}
+button{background:linear-gradient(90deg,#7655ff,#2563eb);color:white;padding:11px 18px;border:0;border-radius:7px;margin-top:18px;cursor:pointer}
+.details{display:none;background:#0d1630;padding:15px;border-radius:9px;margin-top:15px;color:#ccc;line-height:1.7;font-size:13px}
+footer{text-align:center;padding:25px;background:#101832;color:#888}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">◈ EDVANTA<small>LEARN • PREPARE • ACHIEVE</small></div>
+<a href="dashboard.html">← Dashboard</a>
+</header>
+
+<section class="hero">
+<h1>Explore Competitive Exams</h1>
+<p>Find examination information, understand eligibility criteria and plan your preparation with EDVANTA.</p>
+</section>
+
+<div class="container">
+
+<h2>Government Examination Categories</h2>
+
+<div class="grid">
+
+<div class="exam">
+<div class="icon">📘</div>
+<h3>SSC CGL</h3>
+<p>Combined Graduate Level examination for various graduate-level government posts.</p>
+<button onclick="toggle('cgl')">View Details</button>
+<div class="details" id="cgl">
+<b>Qualification:</b> Graduation for most posts.<br>
+<b>Age Limit:</b> Generally 18–32 years, depending on post.<br>
+<b>Subjects:</b> Reasoning, General Awareness, Quantitative Aptitude and English.<br>
+<b>Selection:</b> Tier-I, Tier-II and applicable post-specific requirements.
+</div>
+</div>
+
+<div class="exam">
+<div class="icon">📝</div>
+<h3>SSC CHSL</h3>
+<p>Recruitment examination for various 12th-level posts in central government departments.</p>
+<button onclick="toggle('chsl')">View Details</button>
+<div class="details" id="chsl">
+<b>Qualification:</b> 12th pass for most posts.<br>
+<b>Age Limit:</b> Generally 18–27 years.<br>
+<b>Subjects:</b> English, Reasoning, Maths and General Awareness.<br>
+<b>Selection:</b> Tier-I, Tier-II and applicable skill or typing tests.
+</div>
+</div>
+
+<div class="exam">
+<div class="icon">🎯</div>
+<h3>SSC MTS</h3>
+<p>Matriculation-level recruitment for Multi-Tasking Staff and Havaldar posts.</p>
+<button onclick="toggle('mts')">View Details</button>
+<div class="details" id="mts">
+<b>Qualification:</b> 10th pass.<br>
+<b>Age Limit:</b> Generally 18–25 or 18–27 years, depending on post.<br>
+<b>Subjects:</b> Numerical Ability, Reasoning, English and General Awareness.<br>
+<b>Selection:</b> Computer Based Examination; Havaldar also has applicable physical tests.
+</div>
+</div>
+
+<div class="exam">
+<div class="icon">🏛️</div>
+<h3>UPSC Civil Services</h3>
+<p>National-level examination for IAS, IPS, IFS and other civil services.</p>
+<button onclick="toggle('upsc')">View Details</button>
+<div class="details" id="upsc">
+<b>Qualification:</b> Graduation.<br>
+<b>Age Limit:</b> Generally 21–32 years for General category, with applicable relaxations.<br>
+<b>Subjects:</b> General Studies, CSAT, Optional Subject and Essay.<br>
+<b>Selection:</b> Preliminary, Main and Interview.
+</div>
+</div>
+
+<div class="exam">
+<div class="icon">🚆</div>
+<h3>Railway NTPC</h3>
+<p>Railway recruitment for undergraduate and graduate-level posts.</p>
+<button onclick="toggle('ntpc')">View Details</button>
+<div class="details" id="ntpc">
+<b>Qualification:</b> 12th or Graduation, depending on post.<br>
+<b>Age Limit:</b> Depends on the recruitment notification.<br>
+<b>Subjects:</b> Maths, Reasoning and General Awareness.<br>
+<b>Selection:</b> CBT stages and applicable skill or aptitude tests.
+</div>
+</div>
+
+<div class="exam">
+<div class="icon">🚉</div>
+<h3>Railway Group D</h3>
+<p>Recruitment for various Level-1 posts in Indian Railways.</p>
+<button onclick="toggle('groupd')">View Details</button>
+<div class="details" id="groupd">
+<b>Qualification:</b> As specified in the notification, generally 10th/ITI or equivalent.<br>
+<b>Age Limit:</b> As per the recruitment notification.<br>
+<b>Subjects:</b> Maths, Reasoning, General Science and General Awareness.<br>
+<b>Selection:</b> CBT, Physical Efficiency Test and document verification.
+</div>
+</div>
+
+<div class="exam">
+<div class="icon">🏦</div>
+<h3>Banking Exams</h3>
+<p>IBPS and SBI recruitment examinations for banking positions.</p>
+<button onclick="toggle('bank')">View Details</button>
+<div class="details" id="bank">
+<b>Qualification:</b> Graduation for many PO and Clerk posts.<br>
+<b>Age Limit:</b> Varies by post and notification.<br>
+<b>Subjects:</b> Reasoning, Quantitative Aptitude and English.<br>
+<b>Selection:</b> Prelims, Mains and applicable interview or language requirements.
+</div>
+</div>
+
+<div class="exam">
+<div class="icon">🛡️</div>
+<h3>Defence Exams</h3>
+<p>Explore NDA, CDS, AFCAT and other defence recruitment examinations.</p>
+<button onclick="toggle('defence')">View Details</button>
+<div class="details" id="defence">
+<b>Qualification:</b> Depends on examination and entry.<br>
+<b>Age Limit:</b> Entry-specific.<br>
+<b>Subjects:</b> Maths, English, General Knowledge and other applicable subjects.<br>
+<b>Selection:</b> Written examination, applicable SSB/AFSB and medical assessment.
+</div>
+</div>
+
+</div>
+
+<p style="color:#999;margin-top:25px;line-height:1.6">
+Note: This is a basic exam guide. Age limits, eligibility, vacancies and selection stages can change. Always verify details from the latest official recruitment notification.
+</p>
+
+</div>
+
+<footer>© 2026 EDVANTA | Learn • Prepare • Achieve</footer>
+
+<script>
+function toggle(id){
+    let box=document.getElementById(id);
+    box.style.display=box.style.display==="block"?"none":"block";
+}
+</script>
+
+</body>
+</html>

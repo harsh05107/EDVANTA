@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDVANTA | Learn Prepare Achieve</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#080d20;color:white}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 7%;background:#101832;flex-wrap:wrap;gap:15px}
+.logo{font-size:28px;font-weight:bold;color:#a78bfa}
+.logo span{color:white}
+.logo small{display:block;font-size:9px;letter-spacing:3px;color:#aaa;margin-top:5px}
+nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+button{cursor:pointer;border:0;border-radius:8px;padding:12px 20px;font-weight:bold}
+.login-btn{background:transparent;color:white;border:1px solid #8b5cf6}
+.register-btn,.hero button{background:linear-gradient(90deg,#7655ff,#2563eb);color:white}
+.hero{text-align:center;padding:110px 20px;background:radial-gradient(circle at top,#25205b,#080d20 65%)}
+.hero h1{font-size:clamp(35px,6vw,58px);margin-bottom:20px}
+.hero h1 span{color:#a78bfa}
+.hero p{color:#c2c4d5;font-size:17px;margin-bottom:30px}
+.hero button{padding:15px 28px}
+.section{padding:65px 7%;text-align:center}
+.section h2{font-size:32px;margin-bottom:15px}
+.section>p{color:#aaa;margin-bottom:35px}
+.exam-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.exam-card{background:#131d3b;padding:30px 20px;border:1px solid #29365e;border-radius:15px;transition:.3s}
+.exam-card:hover{transform:translateY(-7px);border-color:#8b5cf6}
+.exam-card h3{color:#b8a5ff;margin-bottom:12px}
+.exam-card p{color:#aaa;line-height:1.6;font-size:14px}
+.feature-box{background:#131d3b;padding:35px;border-radius:15px;border:1px solid #29365e;max-width:850px;margin:auto;line-height:2;color:#c9c9d5}
+footer{text-align:center;padding:30px;background:#101832;color:#aaa}
+.modal{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.85);justify-content:center;align-items:center;padding:15px}
+.modal-box{background:#131d3b;border:1px solid #7655ff;border-radius:18px;padding:35px 25px;width:100%;max-width:400px;position:relative;text-align:center}
+.modal-box h2{color:#b8a5ff;margin-bottom:12px}
+.modal-box p{color:#bbb;margin:15px 0;font-size:14px}
+.modal-box input{width:100%;padding:14px;margin:9px 0;border-radius:8px;border:1px solid #536080;background:#080d20;color:white}
+.modal-box button{width:100%;margin:12px 0;background:#7655ff;color:white}
+.modal-box a{color:#b8a5ff;text-decoration:none}
+.close{position:absolute;top:10px;right:18px;font-size:28px;cursor:pointer}
+@media(max-width:700px){header{justify-content:center}nav{justify-content:center}.hero{padding:75px 15px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">◈ EDVANTA <small>LEARN • PREPARE • ACHIEVE</small></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#exams">Exams</a>
+<a href="#features">Features</a>
+<a href="#about">About</a>
+<button class="login-btn" onclick="openLogin()">Login</button>
+<button class="register-btn" onclick="openRegister()">Register</button>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>Your Preparation.<br><span>Your Progress. Your Future.</span></h1>
+<p>One platform for your competitive exam preparation journey.</p>
+<button onclick="openRegister()">Start Your Journey</button>
+</section>
+
+<section class="section" id="exams">
+<h2>Explore Competitive Exams</h2>
+<p>Choose your goal. Start your preparation.</p>
+<div class="exam-grid">
+<div class="exam-card"><h3>SSC Exams</h3><p>SSC CGL, CHSL, MTS and other examinations.</p></div>
+<div class="exam-card"><h3>UPSC Exams</h3><p>Civil Services and other UPSC examinations.</p></div>
+<div class="exam-card"><h3>Railway Exams</h3><p>RRB NTPC, Group D and other railway exams.</p></div>
+<div class="exam-card"><h3>Banking Exams</h3><p>IBPS, SBI and other banking examinations.</p></div>
+<div class="exam-card"><h3>Defence Exams</h3><p>NDA, CDS, AFCAT and other defence exams.</p></div>
+<div class="exam-card"><h3>State Exams</h3><p>State-level government recruitment exams.</p></div>
+</div>
+</section>
+
+<section class="section" id="features">
+<h2>Everything You Need to Prepare</h2>
+<div class="feature-box">
+✔ Exam Syllabus and Eligibility<br>
+✔ Exam Pattern and Selection Process<br>
+✔ Previous Year Questions<br>
+✔ Study Notes and Learning Resources<br>
+✔ Current Affairs and Notifications<br>
+✔ Student Dashboard and Progress Tracking
+</div>
+</section>
+
+<section class="section" id="about">
+<h2>About EDVANTA</h2>
+<p>EDVANTA makes competitive exam preparation organised, accessible and easier to understand.</p>
+</section>
+
+<footer>© 2026 EDVANTA | Learn • Prepare • Achieve</footer>
+
+<div id="loginModal" class="modal">
+<div class="modal-box">
+<span class="close" onclick="closeForms()">&times;</span>
+<h2>Welcome Back!</h2>
+<p>Login to your EDVANTA account</p>
+<input type="email" placeholder="Enter Your Email">
+<input type="password" placeholder="Enter Your Password">
+<button onclick="loginStudent()">Login</button>
+<p>New to EDVANTA? <a href="#" onclick="switchToRegister(event)">Register</a></p>
+</div>
+</div>
+
+<div id="registerModal" class="modal">
+<div class="modal-box">
+<span class="close" onclick="closeForms()">&times;</span>
+<h2>Create Account</h2>
+<p>Join the EDVANTA learning community</p>
+<input type="text" placeholder="Enter Your Name">
+<input type="email" placeholder="Enter Your Email">
+<input type="password" placeholder="Create Password">
+<button onclick="createAccount()">Create Account</button>
+<p>Already have an account? <a href="#" onclick="switchToLogin(event)">Login</a></p>
+</div>
+</div>
+
+<script>
+function openLogin(){
+closeForms();
+document.getElementById("loginModal").style.display="flex";
+}
+function openRegister(){
+closeForms();
+document.getElementById("registerModal").style.display="flex";
+}
+function closeForms(){
+document.getElementById("loginModal").style.display="none";
+document.getElementById("registerModal").style.display="none";
+}
+function switchToRegister(event){
+event.preventDefault();
+openRegister();
+}
+function switchToLogin(event){
+event.preventDefault();
+openLogin();
+}
+function loginStudent(){
+window.location.href="dashboard.html";
+}
+function createAccount(){
+alert("Welcome to EDVANTA!");
+window.location.href="dashboard.html";
+}
+window.onclick=function(event){
+if(event.target.classList.contains("modal"))closeForms();
+}
+</script>
+
+</body>
+</html>

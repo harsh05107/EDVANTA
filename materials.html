@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDVANTA | Study Material</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#080d20;
+    color:white;
+}
+
+header{
+    background:#101832;
+    padding:20px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:#a78bfa;
+    font-size:27px;
+    font-weight:bold;
+}
+
+.logo small{
+    display:block;
+    color:#aaa;
+    font-size:9px;
+    letter-spacing:3px;
+}
+
+header a{
+    color:white;
+    text-decoration:none;
+}
+
+.hero{
+    margin:35px 6%;
+    padding:45px 30px;
+    border-radius:18px;
+    background:linear-gradient(120deg,#4930a5,#1747a5);
+}
+
+.hero h1{
+    font-size:34px;
+    margin-bottom:12px;
+}
+
+.hero p{
+    color:#e0dcff;
+    line-height:1.6;
+}
+
+.container{
+    padding:10px 6% 50px;
+}
+
+.container h2{
+    margin:25px 0 20px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:22px;
+}
+
+.card{
+    background:#131d3b;
+    border:1px solid #29365e;
+    border-radius:15px;
+    padding:25px;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    border-color:#8b5cf6;
+}
+
+.icon{
+    font-size:35px;
+    margin-bottom:15px;
+}
+
+.card h3{
+    color:#b8a5ff;
+    margin-bottom:12px;
+}
+
+.card p{
+    color:#aaa;
+    line-height:1.6;
+    font-size:14px;
+    min-height:65px;
+}
+
+button{
+    background:linear-gradient(90deg,#7655ff,#2563eb);
+    color:white;
+    padding:11px 18px;
+    border:0;
+    border-radius:7px;
+    margin-top:18px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    opacity:0.85;
+}
+
+.notice{
+    background:#131d3b;
+    border:1px solid #29365e;
+    border-radius:12px;
+    padding:22px;
+    margin-top:30px;
+    color:#bbb;
+    line-height:1.7;
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    background:#101832;
+    color:#888;
+}
+
+@media(max-width:600px){
+    .hero h1{font-size:26px;}
+    header{padding:18px 5%;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        ◈ EDVANTA
+        <small>LEARN • PREPARE • ACHIEVE</small>
+    </div>
+    <a href="dashboard.html">← Dashboard</a>
+</header>
+
+<section class="hero">
+    <h1>Study Material Library</h1>
+    <p>
+        Your learning journey starts here. Explore study resources,
+        notes and preparation material for your dream examination.
+    </p>
+</section>
+
+<div class="container">
+
+    <h2>Explore Study Material</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">📘</div>
+            <h3>SSC Preparation</h3>
+            <p>Maths, Reasoning, English and General Awareness resources.</p>
+            <button onclick="showMessage('SSC')">Explore Material</button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏛️</div>
+            <h3>UPSC Preparation</h3>
+            <p>History, Geography, Polity, Economy and General Studies.</p>
+            <button onclick="showMessage('UPSC')">Explore Material</button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🚆</div>
+            <h3>Railway Exams</h3>
+            <p>Mathematics, General Science, Reasoning and GK resources.</p>
+            <button onclick="showMessage('Railway')">Explore Material</button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏦</div>
+            <h3>Banking Exams</h3>
+            <p>Quantitative Aptitude, English, Reasoning and Banking Awareness.</p>
+            <button onclick="showMessage('Banking')">Explore Material</button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🛡️</div>
+            <h3>Defence Exams</h3>
+            <p>Defence examination preparation and subject-wise resources.</p>
+            <button onclick="showMessage('Defence')">Explore Material</button>
+        </div>
+
+        <div class="card">
+            <div class="icon">📚</div>
+            <h3>State Exams</h3>
+            <p>State-level competitive examination preparation resources.</p>
+            <button onclick="showMessage('State Exams')">Explore Material</button>
+        </div>
+
+    </div>
+
+    <div class="notice">
+        <h3 style="color:#b8a5ff;margin-bottom:10px;">📢 Important Notice</h3>
+        <p>
+            Study notes, PDFs and other learning resources will be added
+            here soon. EDVANTA will provide original or authorised
+            educational material for students.
+        </p>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 EDVANTA | Your Preparation. Your Progress. Your Future.
+</footer>
+
+<script>
+function showMessage(exam){
+    alert(exam + " study material will be available soon!");
+}
+</script>
+
+</body>
+</html>
