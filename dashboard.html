@@ -1,41 +1,86 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EDVANTA | Dashboard</title>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+
 body{background:#080d20;color:white}
-header{background:#101832;padding:20px 6%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:27px;font-weight:bold;color:#a78bfa}
+
+header{
+background:#101832;
+padding:20px 6%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{font-size:27px;font-weight:bold;color:#d6b46a}
 .logo small{display:block;font-size:9px;letter-spacing:3px;color:#aaa}
-header a{color:white;text-decoration:none}
+
+.header-right{display:flex;gap:20px;align-items:center}
+
+button{
+background:linear-gradient(90deg,#7655ff,#2563eb);
+color:white;padding:11px 18px;border:0;
+border-radius:7px;cursor:pointer;
+}
+
+.logout{background:#b83245}
+
 .container{padding:40px 6%}
-.welcome{background:linear-gradient(120deg,#4930a5,#1747a5);padding:35px;border-radius:18px;margin-bottom:30px}
+
+.welcome{
+background:linear-gradient(120deg,#4930a5,#1747a5);
+padding:35px;border-radius:18px;margin-bottom:30px;
+}
+
 .welcome h1{font-size:30px;margin-bottom:12px}
 .welcome p{color:#e0dcff;line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin:20px 0 35px}
-.card{background:#131d3b;border:1px solid #29365e;border-radius:14px;padding:25px}
-.card h3{color:#b8a5ff;margin-bottom:12px}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;margin:20px 0 35px;
+}
+
+.card{
+background:#131d3b;border:1px solid #29365e;
+border-radius:14px;padding:25px;
+}
+
+.card h3{color:#d6b46a;margin-bottom:12px}
 .card p{color:#aaa;line-height:1.6;font-size:14px}
-button{background:linear-gradient(90deg,#7655ff,#2563eb);color:white;padding:11px 18px;border:0;border-radius:7px;margin-top:17px;cursor:pointer}
+
 footer{text-align:center;padding:25px;color:#888;background:#101832}
+
+#status{margin-top:12px;color:#fca5a5}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">◈ EDVANTA<small>LEARN • PREPARE • ACHIEVE</small></div>
-<a href="index.html">← Home</a>
+<div class="logo">◈ EDVANTA
+<small>LEARN • PREPARE • ACHIEVE</small>
+</div>
+
+<div class="header-right">
+<button onclick="logoutStudent()" class="logout">Logout</button>
+</div>
 </header>
 
 <div class="container">
 
 <section class="welcome">
-<h1>Welcome to EDVANTA!</h1>
+<h1>Welcome, <span id="studentName">Student</span>!</h1>
 <p>Your Preparation. Your Progress. Your Future.</p>
 <p style="margin-top:12px">Learn every day. Improve every day. Achieve your goals.</p>
+<p id="status"></p>
 </section>
 
 <h2>Explore Your Learning Hub</h2>
@@ -49,8 +94,8 @@ footer{text-align:center;padding:25px;color:#888;background:#101832}
 </div>
 
 <div class="card">
-<h3>📚 Study Material</h3>
-<p>Explore notes and educational resources.</p>
+<h3>📚 Study Materials</h3>
+<p>Access notes and educational PDF resources.</p>
 <button onclick="location.href='materials.html'">Open Materials</button>
 </div>
 
@@ -68,8 +113,8 @@ footer{text-align:center;padding:25px;color:#888;background:#101832}
 
 <div class="card">
 <h3>🧠 Daily Quiz</h3>
-<p>Test your knowledge with practice questions.</p>
-<button onclick="alert('Daily Quiz coming soon!')">Start Quiz</button>
+<p>Practice Maths, English, Reasoning and General Studies.</p>
+<button onclick="alert('Daily Quiz section coming soon!')">Start Quiz</button>
 </div>
 
 <div class="card">
@@ -82,6 +127,41 @@ footer{text-align:center;padding:25px;color:#888;background:#101832}
 </div>
 
 <footer>© 2026 EDVANTA | Learn • Prepare • Achieve</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+async function checkStudent(){
+
+const {data,error}=await supabaseClient.auth.getUser();
+
+if(error || !data.user){
+window.location.href="index.html";
+return;
+}
+
+const user=data.user;
+
+const name=user.user_metadata?.full_name || user.email.split("@")[0];
+
+document.getElementById("studentName").textContent=name;
+}
+
+async function logoutStudent(){
+
+const {error}=await supabaseClient.auth.signOut();
+
+if(error){
+alert("Logout failed. Please try again.");
+return;
+}
+
+window.location.href="index.html";
+}
+
+checkStudent();
+</script>
 
 </body>
 </html>
